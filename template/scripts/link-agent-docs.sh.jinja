@@ -1,0 +1,33 @@
+#!/usr/bin/env sh
+# Point an existing AGENTS.md{% if 'claude' in agents %} / CLAUDE.md{% endif %} at docs/ai/workflow.md.
+# Safe to re-run: each line is added only if it is missing.
+# Managed by agent-template; changes are overwritten by `copier update`.
+set -eu
+
+root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
+cd "$root"
+
+append_once() {
+    # $1 = file, $2 = marker to search for, $3 = text to append
+    if grep -qF "$2" "$1" 2>/dev/null; then
+        echo "$1: already references $2"
+    else
+        printf '\n%s\n' "$3" >>"$1"
+        echo "$1: added reference to $2"
+    fi
+}
+
+append_once AGENTS.md "docs/ai/workflow.md" "## AI Development Workflow
+
+Before changing code or shipped behavior, read and follow \`docs/ai/workflow.md\`.
+It defines the working principles, the document-first workflow, the source-of-truth
+order, and when to ask.{% if language == 'python' %} Also follow the style rules in
+\`docs/ai/standards/python.md\`.{% endif %}"
+{% if 'claude' in agents %}
+
+append_once CLAUDE.md "@AGENTS.md" "@AGENTS.md"
+append_once CLAUDE.md "@docs/ai/workflow.md" "@docs/ai/workflow.md"
+{% if language == 'python' %}
+append_once CLAUDE.md "@docs/ai/standards/python.md" "@docs/ai/standards/python.md"
+{% endif %}
+{% endif %}

@@ -1,0 +1,106 @@
+_subdirectory: template
+_min_copier_version: "9.4.0"
+# A separate answers file lets this template sit beside another Copier template
+# (e.g. django-copier) in the same project; each is updated independently.
+_answers_file: .copier-answers.agents.yml
+# Keep the .agents/skills and .claude/skills entries as symlinks to their skill
+# folders instead of dereferencing them into copies.
+_preserve_symlinks: true
+_envops:
+    trim_blocks: true
+    lstrip_blocks: true
+    keep_trailing_newline: true
+# Project-owned files: written once on first copy, never overwritten afterwards.
+# Template-owned files (docs/ai/, templates, scripts) are kept current by
+# `copier update`.
+_skip_if_exists:
+    - "AGENTS.md"
+    - "CLAUDE.md"
+    - "docs/vision.md"
+    - "docs/architecture.md"
+    - "features/ai-driven-development/feature.md"
+    - "features/ai-driven-development/history.md"
+    - "features/ai-driven-development/adr/*.md"
+_message_after_copy: |
+    AI development workflow installed for {{ project_name }}.
+
+    Next steps:
+      1. If this project already had AGENTS.md{% if 'claude' in agents %} or CLAUDE.md{% endif %}, they were left untouched.
+         Run `scripts/link-agent-docs.sh` to add the pointers to docs/ai/workflow.md.
+      2. Ask your agent to run the `bootstrap-ai-docs` skill to draft
+         docs/vision.md and docs/architecture.md from the existing code.
+      3. Create feature folders as you touch features:
+         scripts/new-feature.sh <feature-slug>
+
+project_name:
+    type: str
+    help: Project name (used in document headings)
+    default: "{{ _copier_conf.dst_path | realpath | basename }}"
+
+adoption_date:
+    type: str
+    help: Date this workflow is adopted (YYYY-MM-DD), recorded in the first ADR and history entry
+    validator: >-
+        {% if adoption_date | length != 10 or adoption_date[4] != "-"
+        or adoption_date[7] != "-"
+        or not (adoption_date | replace("-", "")).isdigit() %}
+        Use the format YYYY-MM-DD
+        {% endif %}
+
+agents:
+    type: str
+    help: Which coding agents should discover the instructions and skills?
+    multiselect: true
+    choices:
+        "Claude Code (CLAUDE.md, .claude/skills/)": claude
+        "Codex / Agent Skills standard (.agents/skills/)": codex
+    default: [claude, codex]
+    validator: "{% if not agents %}Select at least one agent{% endif %}"
+
+language:
+    type: str
+    help: Include a language style guide for the agent?
+    choices:
+        "Python": python
+        "None (language-neutral)": none
+    default: python
+
+test_cmd:
+    type: str
+    help: Command that runs the tests (leave blank if none)
+    default: ""
+
+lint_cmd:
+    type: str
+    help: Command that runs linters/formatters (leave blank if none)
+    default: ""
+
+typecheck_cmd:
+    type: str
+    help: Command that runs the type checker (leave blank if none)
+    default: ""
+
+workflow_mode:
+    type: str
+    help: How much autonomy should the agent have?
+    choices:
+        "Supervised: propose, get approval, implement one step, stop": supervised
+        "Autonomous: implement the whole approved plan, then report": autonomous
+    default: supervised
+
+changelog_rule:
+    type: bool
+    help: Require the agent to record every change in a changelog?
+    default: false
+
+changelog_path:
+    type: str
+    help: Changelog file path
+    default: CHANGELOG.md
+    when: "{{ changelog_rule }}"
+
+changelog_heading:
+    type: str
+    help: Changelog heading that collects unreleased changes
+    default: Next Release
+    when: "{{ changelog_rule }}"

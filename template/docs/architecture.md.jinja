@@ -1,0 +1,57 @@
+# Architecture
+
+## Status
+
+Draft
+
+## Architecture Principles
+
+- Code changes are generated from documented feature requirements.
+- Decisions with lasting architectural impact belong in ADRs (`docs/adr/` for
+  project-wide decisions, `features/<feature-slug>/adr/` for feature-scoped ones).
+- <Add the project's own principles.>
+
+## System Overview
+
+<Describe the major components, runtime, storage, and external integrations of
+{{ project_name }}, and how requests or data flow between them.>
+
+## Repository Layout
+
+```text
+.
+├── AGENTS.md                # agent instructions (project-specific)
+{% if 'claude' in agents %}
+├── CLAUDE.md                # imports AGENTS.md + docs/ai/workflow.md for Claude Code
+{% endif %}
+├── docs/
+│   ├── ai/                  # agent workflow + standards (managed by agent-template)
+│   ├── adr/                 # project-wide architecture decision records
+│   ├── architecture.md      # this file
+│   └── vision.md
+├── features/                # document-first feature folders
+│   ├── _template/           # copied by scripts/new-feature.sh
+│   └── <feature-slug>/      # feature.md, SKILL.md, history.md, adr/
+{% if 'codex' in agents %}
+├── .agents/skills/          # Codex skill symlinks -> features/<slug>
+{% endif %}
+{% if 'claude' in agents %}
+├── .claude/skills/          # Claude Code skill symlinks -> features/<slug>
+{% endif %}
+├── scripts/new-feature.sh
+└── <application code>
+```
+
+## Development Flow
+
+The agent development flow is defined in `docs/ai/workflow.md`.
+
+## Conventions
+
+- Agent working rules and the feature/ADR conventions are defined in
+  `docs/ai/workflow.md`; project-specific agent rules in `AGENTS.md`.
+- <Add build, test, configuration, and deployment conventions.>
+
+## Open Architecture Questions
+
+- Question 1.

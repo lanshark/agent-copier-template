@@ -1,0 +1,51 @@
+# Feature History: AI-Driven Development Workflow
+
+This append-only record preserves prompts, implementation summaries, and verification
+results. Current normative behavior remains in `feature.md`.
+
+## Prompt and Implementation History
+
+### {{ adoption_date }} - Adopt agent-template
+
+Prompt:
+
+> Applied agent-template to {{ project_name }} to adopt the document-first AI
+> development workflow.
+
+Intent:
+
+- Add the shared agent workflow (`docs/ai/workflow.md`), project documents, feature
+  template, and skill discovery for {{ agents | map('replace', 'claude', 'Claude Code') | map('replace', 'codex', 'Codex') | join(' and ') }}.
+
+Affected documents:
+
+- `AGENTS.md`
+{% if 'claude' in agents %}
+- `CLAUDE.md`
+{% endif %}
+- `docs/ai/workflow.md`
+- `docs/vision.md`
+- `docs/architecture.md`
+- `docs/adr/template.md`
+- `features/_template/`
+- `features/ai-driven-development/`
+
+Implementation summary:
+
+- Scaffolded by `copier copy` from agent-template. Answers are recorded in
+  `.copier-answers.agents.yml`.
+
+Verification:
+
+- Pending: run the `bootstrap-ai-docs` skill to draft `docs/vision.md` and
+  `docs/architecture.md`, and confirm `AGENTS.md` points to `docs/ai/workflow.md`.
+
+## Consolidated Implementation Notes
+
+- Generic workflow rules live in `docs/ai/workflow.md` (managed by agent-template);
+  project-specific rules live in `AGENTS.md`.
+- New features are scaffolded with `scripts/new-feature.sh <slug>`.
+
+## Consolidated Verification Notes
+
+- None yet.
