@@ -105,6 +105,22 @@ Code must not introduce new test failures or lint errors. Do not suppress linter
 warnings unless absolutely necessary. If validation cannot be run, say so and record
 why in `history.md`.
 
+{% if use_ponytail and 'claude' in agents %}
+## Ponytail Plugin
+
+This project recommends the ponytail Claude Code plugin, which pushes toward the
+smallest complete change. It agrees with the Working Principles above; where its
+guidance and this workflow could pull apart:
+
+- Ponytail's minimal-change rules apply to code. The documentation steps in the
+  Document-First Workflow (`history.md`, `feature.md`, `SKILL.md`, ADRs{% if changelog_rule %},
+  `{{ changelog_path }}`{% endif %}) are part of finishing the change, never something to skip
+  or shorten to keep the diff small.
+- When ponytail leaves a `shortcut: <limit>, <when to upgrade>` comment in code,
+  also note the shortcut in the feature's `history.md` entry, so deferred work is
+  visible from the feature documents as well as from `/ponytail-debt`.
+
+{% endif %}
 ## Repository Documents
 
 - `AGENTS.md`: project-specific agent instructions; points here.

@@ -21,6 +21,7 @@ _skip_if_exists:
     - "features/ai-driven-development/feature.md"
     - "features/ai-driven-development/history.md"
     - "features/ai-driven-development/adr/*.md"
+    - ".claude/settings.json"
 _message_after_copy: |
     AI development workflow installed for {{ project_name }}.
 
@@ -31,6 +32,12 @@ _message_after_copy: |
          docs/vision.md and docs/architecture.md from the existing code.
       3. Create feature folders as you touch features:
          scripts/new-feature.sh <feature-slug>
+    {% if use_ponytail and 'claude' in agents %}
+      4. Ponytail: Claude Code offers to install it when each person opens the
+         project (needs Node.js). If .claude/settings.json already existed it
+         was left untouched; merge the ponytail settings shown in the
+         agent-copier-template README into it.
+    {% endif %}
 
 project_name:
     type: str
@@ -79,6 +86,16 @@ typecheck_cmd:
     type: str
     help: Command that runs the type checker (leave blank if none)
     default: ""
+
+use_ponytail:
+    type: bool
+    help: >-
+        Recommend the ponytail Claude Code plugin (github.com/DietrichGebert/ponytail,
+        MIT, third-party) to everyone who opens this project? It pushes the agent
+        toward the smallest complete change. Its hooks run with Node.js at each
+        session start; each person is asked before it installs.
+    default: false
+    when: "{{ 'claude' in agents }}"
 
 workflow_mode:
     type: str

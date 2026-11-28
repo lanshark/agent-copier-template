@@ -72,8 +72,48 @@ copier update -a .copier-answers.agents.yml --data "test_cmd=uv run pytest"
 | `agents` | `claude`, `codex` | Which of `CLAUDE.md`, `.claude/skills/`, `.agents/skills/` are created. |
 | `language` | `python` | Adds `docs/ai/standards/python.md`; `none` for language-neutral. |
 | `test_cmd`, `lint_cmd`, `typecheck_cmd` | blank | Listed under Validation in the workflow. |
+| `use_ponytail` | `false` | *(Claude Code only)* Recommends the [ponytail](https://github.com/DietrichGebert/ponytail) plugin via `.claude/settings.json`, and adds two rules to the workflow. See below. |
 | `workflow_mode` | `supervised` | `supervised`: one approved step at a time. `autonomous`: whole approved plan, then report. |
 | `changelog_rule` | `false` | Requires the agent to log every change (`changelog_path`, `changelog_heading`). |
+
+## Optional: ponytail plugin
+
+[ponytail](https://github.com/DietrichGebert/ponytail) is a third-party, MIT-licensed
+Claude Code plugin that pushes the agent toward the smallest complete change. Its
+philosophy matches this workflow's Working Principles. Answering `use_ponytail=true`:
+
+- writes `.claude/settings.json` so Claude Code offers the plugin to everyone who
+  opens the project (each person is asked before it installs);
+- adds a "Ponytail Plugin" section to `docs/ai/workflow.md`. It says that the
+  minimal-change rules apply to code, not to the workflow's documentation steps,
+  and that `shortcut:` comments are also noted in the feature's `history.md`.
+
+Things to know before turning it on:
+
+- Its hooks run with Node.js at every session start; without Node on `PATH` they
+  print errors (harmless, but noisy).
+- It is third-party code that runs in every contributor's Claude Code, and updates
+  arrive whenever its author publishes them.
+- By default it logs per-turn usage to `~/.config/ponytail/band/` on each machine
+  (outside the repo). Its optional webhook is off unless configured.
+- Codex has its own ponytail plugin; Codex users install it themselves.
+
+`.claude/settings.json` is project-owned: if the project already has one, it is left
+untouched. Merge these settings into it by hand:
+
+```json
+{
+    "extraKnownMarketplaces": {
+        "ponytail": {
+            "source": {"source": "github", "repo": "DietrichGebert/ponytail"}
+        }
+    },
+    "enabledPlugins": {"ponytail@ponytail": true}
+}
+```
+
+Turning `use_ponytail` off later with `copier update` removes the workflow section
+but not these settings; delete them from `.claude/settings.json` yourself.
 
 ## Using alongside django-copier
 
