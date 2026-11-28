@@ -1,4 +1,4 @@
-# agent-template
+# agent-copier-template
 
 A [Copier](https://copier.readthedocs.io/) template that adds a document-first AI
 development workflow to an existing (or new) project. Works with Claude Code and
@@ -31,7 +31,7 @@ project. Make generic changes here, and project-specific ones in `AGENTS.md`.
 Apply to a project (run from the project root; commit or stash first):
 
 ```bash
-copier copy --data adoption_date=$(date +%F) gh:<owner>/agent-template .
+copier copy --data adoption_date=$(date +%F) gh:lanshark/agent-copier-template .
 ```
 
 If the project already had `AGENTS.md` or `CLAUDE.md`, wire them up:
