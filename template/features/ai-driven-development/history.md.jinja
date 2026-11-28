@@ -5,11 +5,11 @@ results. Current normative behavior remains in `feature.md`.
 
 ## Prompt and Implementation History
 
-### {{ adoption_date }} - Adopt agent-template
+### {{ adoption_date }} - Adopt agent-copier-template
 
 Prompt:
 
-> Applied agent-template to {{ project_name }} to adopt the document-first AI
+> Applied agent-copier-template to {{ project_name }} to adopt the document-first AI
 > development workflow.
 
 Intent:
@@ -32,7 +32,7 @@ Affected documents:
 
 Implementation summary:
 
-- Scaffolded by `copier copy` from agent-template. Answers are recorded in
+- Scaffolded by `copier copy` from agent-copier-template. Answers are recorded in
   `.copier-answers.agents.yml`.
 
 Verification:
@@ -42,8 +42,8 @@ Verification:
 
 ## Consolidated Implementation Notes
 
-- Generic workflow rules live in `docs/ai/workflow.md` (managed by agent-template);
-  project-specific rules live in `AGENTS.md`.
+- Generic workflow rules live in `docs/ai/workflow.md` (managed by
+  agent-copier-template); project-specific rules live in `AGENTS.md`.
 - New features are scaffolded with `scripts/new-feature.sh <slug>`.
 
 ## Consolidated Verification Notes

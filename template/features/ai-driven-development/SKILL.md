@@ -29,9 +29,9 @@ record the prompt in `history.md`.
 2. Decide where the change belongs:
    - Project-specific rule: edit `AGENTS.md`.
    - Generic rule that should apply to every project: it belongs upstream in
-     agent-template. `docs/ai/workflow.md`, `docs/ai/standards/`, `docs/ai/skills/`,
-     `features/_template/`, and `scripts/new-feature.sh` are overwritten by
-     `copier update`; tell the user rather than editing them here.
+     agent-copier-template. `docs/ai/workflow.md`, `docs/ai/standards/`,
+     `docs/ai/skills/`, `features/_template/`, and `scripts/new-feature.sh` are
+     overwritten by `copier update`; tell the user rather than editing them here.
 3. Add or update an ADR when the change affects durable process, repository layout,
    documentation rules, or architectural governance.
 4. Apply the smallest documentation change that satisfies the requirement.

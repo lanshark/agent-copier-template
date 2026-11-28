@@ -4,8 +4,10 @@
 # AI Development Workflow
 
 <!--
-  Managed by agent-template. Do not edit here: changes are overwritten by
-  `copier update`. Put project-specific instructions in AGENTS.md.
+  Managed by agent-copier-template
+  (https://github.com/lanshark/agent-copier-template). Do not edit here:
+  changes are overwritten by `copier update`. Put project-specific
+  instructions in AGENTS.md.
 -->
 
 This file defines how AI coding agents work in {{ project_name }}. It applies in
@@ -109,7 +111,8 @@ why in `history.md`.
 {% if 'claude' in agents %}
 - `CLAUDE.md`: imports `AGENTS.md` and this file for Claude Code.
 {% endif %}
-- `docs/ai/workflow.md`: this file — the shared workflow (managed by agent-template).
+- `docs/ai/workflow.md`: this file — the shared workflow (managed by
+  agent-copier-template).
 - `docs/vision.md`: product vision, goals, scope, success criteria, open questions.
 - `docs/architecture.md`: architecture, repository layout, conventions, and
   cross-feature constraints.
@@ -121,7 +124,7 @@ why in `history.md`.
 - `features/<feature-slug>/SKILL.md`: feature-specific agent guidance, discoverable via
   {{ skill_dirs | join(' and ') }}.
 - `features/<feature-slug>/adr/`: feature-scoped architecture decision records.
-- `docs/ai/skills/`: workflow skills shipped by agent-template (e.g.
+- `docs/ai/skills/`: workflow skills shipped by agent-copier-template (e.g.
   `bootstrap-ai-docs`).
 
 ## Source-of-Truth Order

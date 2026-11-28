@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 # Point an existing AGENTS.md{% if 'claude' in agents %} / CLAUDE.md{% endif %} at docs/ai/workflow.md.
 # Safe to re-run: each line is added only if it is missing.
-# Managed by agent-template; changes are overwritten by `copier update`.
+# Managed by agent-copier-template; changes are overwritten by `copier update`.
 set -eu
 
 root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)

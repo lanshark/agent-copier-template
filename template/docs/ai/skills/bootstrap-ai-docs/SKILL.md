@@ -1,6 +1,6 @@
 ---
 name: bootstrap-ai-docs
-description: Use once, right after agent-template is applied to a project, to draft docs/vision.md and docs/architecture.md from the existing code and wire AGENTS.md/CLAUDE.md to the workflow. Also use when asked to "bootstrap", "adopt", or "backfill" the AI workflow documents.
+description: Use once, right after agent-copier-template is applied to a project, to draft docs/vision.md and docs/architecture.md from the existing code and wire AGENTS.md/CLAUDE.md to the workflow. Also use when asked to "bootstrap", "adopt", or "backfill" the AI workflow documents.
 ---
 
 # Bootstrap AI Docs Skill
