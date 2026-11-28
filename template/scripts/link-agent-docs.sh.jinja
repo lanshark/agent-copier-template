@@ -23,6 +23,11 @@ Before changing code or shipped behavior, read and follow \`docs/ai/workflow.md\
 It defines the working principles, the document-first workflow, the source-of-truth
 order, and when to ask.{% if language == 'python' %} Also follow the style rules in
 \`docs/ai/standards/python.md\`.{% endif %}"
+{% if language == 'python' %}
+# Checked separately so an AGENTS.md that already points at the workflow (for
+# example after switching to language=python) still gets the Python guide.
+append_once AGENTS.md "docs/ai/standards/python.md" "Also follow the style rules in \`docs/ai/standards/python.md\`."
+{% endif %}
 {% if 'claude' in agents %}
 
 append_once CLAUDE.md "@AGENTS.md" "@AGENTS.md"

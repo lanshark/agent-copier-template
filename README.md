@@ -60,6 +60,10 @@ Change an answer (e.g. the test command) at the same time:
 copier update -a .copier-answers.agents.yml --data "test_cmd=uv run pytest"
 ```
 
+After changing `language` on a project whose `AGENTS.md`/`CLAUDE.md` predate the
+template, re-run `scripts/link-agent-docs.sh` to add the Python guide pointer. It
+only adds lines that are missing, so re-running is safe.
+
 `copier update` needs this template to be a git repository with tags (e.g.
 `v1.0.0`), and the destination project to be a clean git working tree.
 
