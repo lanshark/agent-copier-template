@@ -72,6 +72,13 @@ language:
         "None (language-neutral)": none
     default: python
 
+python_line_length:
+    type: int
+    help: Maximum line length the Python guide tells the agent to use (match your linter)
+    default: 88
+    when: "{{ language == 'python' }}"
+    validator: "{% if python_line_length < 40 or python_line_length > 200 %}Use a value between 40 and 200{% endif %}"
+
 test_cmd:
     type: str
     help: Command that runs the tests (leave blank if none)

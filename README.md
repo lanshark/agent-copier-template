@@ -71,6 +71,7 @@ copier update -a .copier-answers.agents.yml --data "test_cmd=uv run pytest"
 | `adoption_date` | (required) | Date in ADR 0001 and the first history entry. |
 | `agents` | `claude`, `codex` | Which of `CLAUDE.md`, `.claude/skills/`, `.agents/skills/` are created. |
 | `language` | `python` | Adds `docs/ai/standards/python.md`; `none` for language-neutral. |
+| `python_line_length` | `88` | *(Python only)* Line length the Python guide tells the agent to use; set it to your linter's limit. |
 | `test_cmd`, `lint_cmd`, `typecheck_cmd` | blank | Listed under Validation in the workflow. |
 | `use_ponytail` | `false` | *(Claude Code only)* Recommends the [ponytail](https://github.com/DietrichGebert/ponytail) plugin via `.claude/settings.json`, and adds two rules to the workflow. See below. |
 | `workflow_mode` | `supervised` | `supervised`: one approved step at a time. `autonomous`: whole approved plan, then report. |
