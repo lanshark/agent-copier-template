@@ -64,8 +64,11 @@ After changing `language` on a project whose `AGENTS.md`/`CLAUDE.md` predate the
 template, re-run `scripts/link-agent-docs.sh` to add the Python guide pointer. It
 only adds lines that are missing, so re-running is safe.
 
-`copier update` needs this template to be a git repository with tags (e.g.
-`v1.0.0`), and the destination project to be a clean git working tree.
+`copier update` needs this template to be a git repository with release tags,
+and the destination project to be a clean git working tree. Releases are tagged
+by date plus a same-day sequence number (e.g. `2026.11.28.01`), which Copier
+orders as a version. The earlier `v1.x` tags are kept so projects that applied
+them can still update.
 
 ## Questions
 

@@ -1,0 +1,172 @@
+name: Bug Report
+description: Report a reproducible problem in the template or the files it installs
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Thanks for taking the time to report this bug! Please fill out the sections below to help us resolve it quickly.
+
+    - type: dropdown
+      id: bug-type
+      attributes:
+          label: Bug Type
+          description: Where does this bug occur?
+          options:
+              - Applying the template (copier copy)
+              - Updating the template (copier update)
+              - Installed docs or instructions (AGENTS.md, CLAUDE.md, docs/ai/)
+              - Skills or skill symlinks (.claude/skills/, .agents/skills/)
+              - Scripts (new-feature.sh, link-agent-docs.sh)
+              - Ponytail plugin setting (.claude/settings.json)
+              - CI/CD of this repository
+              - Documentation
+              - Other
+      validations:
+          required: true
+
+    - type: textarea
+      id: description
+      attributes:
+          label: Bug Description
+          description: A clear and concise description of what the bug is.
+          placeholder: Describe the bug...
+      validations:
+          required: true
+
+    - type: textarea
+      id: expected-behavior
+      attributes:
+          label: Expected Behavior
+          description: What did you expect to happen?
+          placeholder: I expected...
+      validations:
+          required: true
+
+    - type: textarea
+      id: actual-behavior
+      attributes:
+          label: Actual Behavior
+          description: What actually happened?
+          placeholder: Instead, what happened was...
+      validations:
+          required: true
+
+    - type: textarea
+      id: reproduction-steps
+      attributes:
+          label: Steps to Reproduce
+          description: Detailed steps to reproduce the behavior
+          value: |
+              1. In a clean git project, run `copier copy --data adoption_date=$(date +%F) gh:lanshark/agent-copier-template .`
+              2. Answer prompts with: [list your selections]
+              3. Run [script or agent action]
+              4. See error...
+      validations:
+          required: true
+
+    - type: input
+      id: template-version
+      attributes:
+          label: agent-copier-template Version
+          description: Which release tag or commit of the template are you using? (`_commit` in `.copier-answers.agents.yml`)
+          placeholder: "e.g., 2026.11.30.01, commit hash"
+      validations:
+          required: true
+
+    - type: dropdown
+      id: agents
+      attributes:
+          label: Agents
+          description: Which agents did you select?
+          multiple: true
+          options:
+              - Claude Code
+              - Codex
+              - Not applicable
+
+    - type: textarea
+      id: copier-answers
+      attributes:
+          label: Copier Configuration
+          description: |
+              Paste your `.copier-answers.agents.yml` file or the relevant answers.
+              Remove any sensitive information (project name, commands, etc.)
+          placeholder: |
+              _commit: 2026.11.30.01
+              _src_path: gh:lanshark/agent-copier-template
+              agents:
+                  - claude
+                  - codex
+              language: python
+              workflow_mode: supervised
+          render: yaml
+
+    - type: textarea
+      id: environment
+      attributes:
+          label: Environment
+          description: |
+              Please provide details about your environment
+          value: |
+              - OS: [e.g., macOS 15, Ubuntu 24.04, Windows 11]
+              - Copier version: [e.g., 9.11.0]
+              - Git version: [e.g., 2.47.0]
+              - Agent and version: [e.g., Claude Code 2.1.0, Codex CLI 0.50.0]
+          render: markdown
+      validations:
+          required: true
+
+    - type: textarea
+      id: logs
+      attributes:
+          label: Error Logs / Screenshots
+          description: |
+              Paste relevant error messages, command output, or screenshots.
+              Use code blocks (```) for logs.
+          placeholder: |
+              ```
+              Paste error logs here
+              ```
+      validations:
+          required: false
+
+    - type: checkboxes
+      id: troubleshooting
+      attributes:
+          label: Troubleshooting Steps Taken
+          description: What have you tried so far?
+          options:
+              - label: Searched existing issues
+              - label: Reviewed the README
+              - label: Tried applying the template to a fresh project
+              - label: Tested with the latest template release
+              - label: (Windows) Enabled symlinks (`git config core.symlinks true`)
+
+    - type: dropdown
+      id: severity
+      attributes:
+          label: Severity
+          description: How severely does this bug affect your work?
+          options:
+              - Critical (Blocking, cannot proceed)
+              - High (Major feature broken)
+              - Medium (Feature partially broken)
+              - Low (Minor issue, workaround available)
+      validations:
+          required: true
+
+    - type: textarea
+      id: additional-context
+      attributes:
+          label: Additional Context
+          description: Add any other context about the problem here (workarounds, related issues, etc.)
+          placeholder: Any additional information...
+
+    - type: checkboxes
+      id: contribution
+      attributes:
+          label: Contribution
+          options:
+              - label: I'd be willing to submit a PR to fix this issue

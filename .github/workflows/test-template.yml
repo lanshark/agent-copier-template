@@ -1,0 +1,130 @@
+name: Test Template
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    pre-commit:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7.0.1
+
+            - name: Install uv
+              uses: astral-sh/setup-uv@v10.4.0
+
+            - name: Run pre-commit on all files
+              run: uv tool run pre-commit run --all-files --show-diff-on-failure
+
+    render-and-test:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - name: defaults
+                      extra_args: ""
+                    - name: language-none
+                      extra_args: "--data language=none"
+                    - name: claude-only
+                      extra_args: "--data 'agents=[claude]'"
+                    - name: codex-only
+                      extra_args: "--data 'agents=[codex]'"
+                    - name: with-ponytail
+                      extra_args: "--data use_ponytail=true"
+                    - name: autonomous
+                      extra_args: "--data workflow_mode=autonomous"
+                    - name: changelog-rule
+                      extra_args: "--data changelog_rule=true"
+
+        env:
+            RENDERED: ${{ github.workspace }}/../rendered-${{ matrix.name }}
+
+        steps:
+            - uses: actions/checkout@v7.0.1
+
+            - name: Install uv
+              uses: astral-sh/setup-uv@v10.4.0
+
+            - name: Install copier
+              run: uv tool install copier
+
+            - name: Prepare destination with existing AGENTS.md
+              # The template is normally applied to an existing git project,
+              # often one that already has its own AGENTS.md.
+              run: |
+                  mkdir -p "$RENDERED"
+                  cd "$RENDERED"
+                  git init -q
+                  printf '# Existing agent notes\n' > AGENTS.md
+
+            - name: Render template (${{ matrix.name }})
+              # --vcs-ref HEAD renders this commit instead of the newest tag.
+              run: >
+                  uv tool run copier copy --defaults --force --vcs-ref HEAD
+                  --data adoption_date=2026-01-01 ${{ matrix.extra_args }}
+                  "$GITHUB_WORKSPACE" "$RENDERED"
+
+            - name: Check answers file (copier update support)
+              working-directory: ${{ env.RENDERED }}
+              run: grep -q "^_src_path:" .copier-answers.agents.yml
+
+            - name: Check existing AGENTS.md was kept
+              working-directory: ${{ env.RENDERED }}
+              run: grep -qx "# Existing agent notes" AGENTS.md
+
+            - name: Check no symlink is broken
+              working-directory: ${{ env.RENDERED }}
+              run: |
+                  broken=$(find . -path ./.git -prune -o -xtype l -print)
+                  if [ -n "$broken" ]; then
+                    echo "Broken symlinks:"
+                    echo "$broken"
+                    exit 1
+                  fi
+
+            - name: Check scripts parse
+              working-directory: ${{ env.RENDERED }}
+              run: |
+                  for script in scripts/*.sh; do
+                    sh -n "$script"
+                  done
+
+            - name: Link existing AGENTS.md and check re-run is a no-op
+              working-directory: ${{ env.RENDERED }}
+              run: |
+                  scripts/link-agent-docs.sh
+                  grep -q "docs/ai/workflow.md" AGENTS.md
+                  cp AGENTS.md /tmp/AGENTS.first
+                  [ ! -f CLAUDE.md ] || cp CLAUDE.md /tmp/CLAUDE.first
+                  scripts/link-agent-docs.sh
+                  cmp AGENTS.md /tmp/AGENTS.first
+                  [ ! -f CLAUDE.md ] || cmp CLAUDE.md /tmp/CLAUDE.first
+
+            - name: Scaffold a feature
+              working-directory: ${{ env.RENDERED }}
+              run: |
+                  scripts/new-feature.sh ci-check
+                  test -f features/ci-check/feature.md
+                  ! grep -rq "<feature-slug>" features/ci-check
+                  broken=$(find . -path ./.git -prune -o -xtype l -print)
+                  test -z "$broken"
+
+    # Single required status check for the "Main" ruleset: passes only if every
+    # job above passed, so matrix entries can change without editing the
+    # ruleset.
+    all-checks:
+        if: always()
+        needs: [pre-commit, render-and-test]
+        runs-on: ubuntu-latest
+        steps:
+            - name: Require every job to pass
+              run: |
+                  echo "pre-commit: ${{ needs.pre-commit.result }}"
+                  echo "render-and-test: ${{ needs.render-and-test.result }}"
+                  test "${{ needs.pre-commit.result }}" = "success"
+                  test "${{ needs.render-and-test.result }}" = "success"
