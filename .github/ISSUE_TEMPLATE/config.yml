@@ -1,0 +1,9 @@
+blank_issues_enabled: true
+contact_links:
+    - name: 📚 README
+      url: https://github.com/lanshark/agent-copier-template#readme
+      about: What the template installs, its questions, and how to apply and update it
+
+    - name: 🤝 Contributing Guide
+      url: https://github.com/lanshark/agent-copier-template/blob/main/CONTRIBUTING.md
+      about: How to render, test, and propose changes to the template

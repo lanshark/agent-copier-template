@@ -1,0 +1,157 @@
+name: Feature Request
+description: Suggest an enhancement or new feature for agent-copier-template
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Thanks for suggesting a feature! Please provide as much detail as possible to help us understand your request.
+
+    - type: dropdown
+      id: feature-category
+      attributes:
+          label: Feature Category
+          description: Which area does this feature relate to?
+          options:
+              - Workflow rules (docs/ai/workflow.md)
+              - Copier questions and defaults
+              - Support for another agent
+              - Skills
+              - Scripts
+              - Language style guides
+              - Feature and ADR templates
+              - CI/CD of this repository
+              - Documentation
+              - Other
+      validations:
+          required: true
+
+    - type: textarea
+      id: problem-description
+      attributes:
+          label: Problem / Use Case
+          description: |
+              Describe the problem you're trying to solve or the use case this feature would enable.
+              Why would this be useful? Who would benefit from it?
+          placeholder: |
+              Currently, when working with [agent] on [type of project], I need to [describe challenge].
+              This is a common need for [describe users/scenarios].
+      validations:
+          required: true
+
+    - type: textarea
+      id: proposed-solution
+      attributes:
+          label: Proposed Solution
+          description: |
+              Describe the feature you'd like to see added. Be as specific as possible.
+              Consider Copier questions, defaults, installed files, and documentation.
+          placeholder: |
+              I propose adding:
+              - New Copier question: `feature_x: [option1, option2, none]`
+              - Default value: `feature_x: option1`
+              - Installed files: [list files/structure]
+              - Documentation updates: [what needs to be documented]
+
+              Example configuration:
+              ```yaml
+              feature_x: option1
+              ```
+      validations:
+          required: true
+
+    - type: textarea
+      id: example-usage
+      attributes:
+          label: Example Usage
+          description: |
+              Show how people or agents would use this feature once implemented.
+          placeholder: |
+              1. Developer answers `feature_x: option1` when applying the template
+              2. The project gets...
+              3. The agent then...
+          render: markdown
+
+    - type: textarea
+      id: alternatives-considered
+      attributes:
+          label: Alternatives Considered
+          description: |
+              Have you considered any alternative solutions or workarounds?
+              What are the pros/cons compared to your proposed solution?
+          placeholder: |
+              - Alternative 1: [description] - Pros: ..., Cons: ...
+              - Alternative 2: [description] - Pros: ..., Cons: ...
+              - Current workaround: [if applicable]
+
+    - type: dropdown
+      id: agent-applicability
+      attributes:
+          label: Applicable Agents
+          description: Which agents would benefit from this feature?
+          multiple: true
+          options:
+              - All agents
+              - Claude Code
+              - Codex
+              - Another agent (describe above)
+
+    - type: dropdown
+      id: breaking-change
+      attributes:
+          label: Breaking Change?
+          description: Would this feature need manual changes in projects that already applied the template?
+          options:
+              - No (fully backward compatible)
+              - Maybe (depends on implementation)
+              - Yes (breaking change required)
+      validations:
+          required: true
+
+    - type: dropdown
+      id: priority
+      attributes:
+          label: Priority / Impact
+          description: How important is this feature to you and your use case?
+          options:
+              - Critical (Blocking my project)
+              - High (Significant productivity improvement)
+              - Medium (Nice to have)
+              - Low (Minor enhancement)
+      validations:
+          required: true
+
+    - type: textarea
+      id: additional-context
+      attributes:
+          label: Additional Context
+          description: |
+              Add any other context, screenshots, links to similar implementations,
+              or references that would help understand this feature request.
+          placeholder: |
+              - Related issues: #123, #456
+              - Similar feature elsewhere: [link]
+              - Related documentation: [link]
+
+    - type: checkboxes
+      id: contribution
+      attributes:
+          label: Contribution
+          description: Are you willing to help implement this feature?
+          options:
+              - label: I'd be willing to submit a PR for this feature
+              - label: I can help with documentation
+              - label: I can help with testing
+
+    - type: checkboxes
+      id: checklist
+      attributes:
+          label: Pre-submission Checklist
+          options:
+              - label: I've searched existing issues to ensure this isn't a duplicate
+                required: true
+              - label: I've reviewed the README to confirm this feature doesn't exist
+                required: true
+              - label: This feature fits agent-copier-template's goal (a language-neutral, document-first AI workflow)
+                required: true

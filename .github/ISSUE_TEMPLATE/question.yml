@@ -1,0 +1,98 @@
+name: Question / Help
+description: Ask a question or get help with agent-copier-template
+title: "[Question]: "
+labels: ["question", "help wanted"]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Have a question about using agent-copier-template? We're here to help!
+
+    - type: dropdown
+      id: question-category
+      attributes:
+          label: Question Category
+          description: What is your question about?
+          options:
+              - Applying the template (copier copy)
+              - Updating the template (copier update)
+              - Choosing answers to the Copier questions
+              - Using it alongside another template (e.g. django-copier)
+              - Features, ADRs, and the document-first workflow
+              - Skills and agent setup
+              - Best practices
+              - Other
+      validations:
+          required: true
+
+    - type: textarea
+      id: question
+      attributes:
+          label: Your Question
+          description: Ask your question clearly and provide as much context as possible.
+          placeholder: |
+              I'm trying to [do something] but I'm not sure how to [specific issue].
+
+              What I've tried:
+              - [Attempt 1]
+              - [Attempt 2]
+
+              Questions:
+              1. [Main question]
+              2. [Related question]
+      validations:
+          required: true
+
+    - type: dropdown
+      id: agents
+      attributes:
+          label: Agents
+          description: Which agents are you working with?
+          multiple: true
+          options:
+              - Claude Code
+              - Codex
+              - Haven't applied the template yet
+              - Not applicable
+
+    - type: textarea
+      id: configuration
+      attributes:
+          label: Your Configuration
+          description: |
+              If applicable, share relevant parts of `.copier-answers.agents.yml`.
+              Remove sensitive information.
+          placeholder: |
+              agents:
+                  - claude
+              language: none
+              workflow_mode: supervised
+          render: yaml
+
+    - type: textarea
+      id: context
+      attributes:
+          label: What You've Tried
+          description: |
+              What have you tried so far? What resources have you checked?
+          placeholder: |
+              - Checked the README section [section]
+              - Tried [approach 1] - result: [what happened]
+              - Searched for [terms] but couldn't find [what I need]
+
+    - type: textarea
+      id: expected-outcome
+      attributes:
+          label: Expected Outcome
+          description: What are you trying to achieve?
+          placeholder: I want to be able to...
+
+    - type: checkboxes
+      id: checklist
+      attributes:
+          label: Pre-submission Checklist
+          options:
+              - label: I've checked the README
+                required: true
+              - label: I've searched existing issues
+                required: true
