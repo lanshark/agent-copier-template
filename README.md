@@ -7,20 +7,20 @@ applied to any repository, independent of language or framework.
 
 ## What it installs
 
-| Path | Owner | Purpose |
-|---|---|---|
-| `AGENTS.md` | project | Project-specific agent instructions; points to the workflow. Not overwritten if present. |
-| `CLAUDE.md` | project | Imports `AGENTS.md` and the workflow for Claude Code. Not overwritten if present. |
-| `docs/ai/workflow.md` | template | Working principles, document-first workflow, source-of-truth order, feature and ADR conventions, validation commands. |
-| `docs/ai/standards/python.md` | template | Python/YAML style (only when `language=python`). |
-| `docs/ai/skills/bootstrap-ai-docs/` | template | One-time skill: drafts `vision.md`/`architecture.md` from existing code. |
-| `docs/vision.md`, `docs/architecture.md` | project | Product and architecture documents (skeletons). |
-| `docs/adr/template.md` | template | Project-wide ADR template. |
-| `features/_template/` | template | `feature.md`, `SKILL.md`, `history.md`, `adr/template.md`. |
-| `features/ai-driven-development/` | project | The workflow as the first feature, with ADR 0001. |
-| `.claude/skills/`, `.agents/skills/` | template | Symlinks that make each feature a skill. |
-| `scripts/new-feature.sh` | template | Scaffolds a feature folder and its skill symlinks. |
-| `scripts/link-agent-docs.sh` | template | Adds workflow pointers to a pre-existing `AGENTS.md`/`CLAUDE.md`. |
+| Path                                     | Owner    | Purpose                                                                                                               |
+| ---------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------- |
+| `AGENTS.md`                              | project  | Project-specific agent instructions; points to the workflow. Not overwritten if present.                              |
+| `CLAUDE.md`                              | project  | Imports `AGENTS.md` and the workflow for Claude Code. Not overwritten if present.                                     |
+| `docs/ai/workflow.md`                    | template | Working principles, document-first workflow, source-of-truth order, feature and ADR conventions, validation commands. |
+| `docs/ai/standards/python.md`            | template | Python/YAML style (only when `language=python`).                                                                      |
+| `docs/ai/skills/bootstrap-ai-docs/`      | template | One-time skill: drafts `vision.md`/`architecture.md` from existing code.                                              |
+| `docs/vision.md`, `docs/architecture.md` | project  | Product and architecture documents (skeletons).                                                                       |
+| `docs/adr/template.md`                   | template | Project-wide ADR template.                                                                                            |
+| `features/_template/`                    | template | `feature.md`, `SKILL.md`, `history.md`, `adr/template.md`.                                                            |
+| `features/ai-driven-development/`        | project  | The workflow as the first feature, with ADR 0001.                                                                     |
+| `.claude/skills/`, `.agents/skills/`     | template | Symlinks that make each feature a skill.                                                                              |
+| `scripts/new-feature.sh`                 | template | Scaffolds a feature folder and its skill symlinks.                                                                    |
+| `scripts/link-agent-docs.sh`             | template | Adds workflow pointers to a pre-existing `AGENTS.md`/`CLAUDE.md`.                                                     |
 
 **Template-owned** files are refreshed by `copier update`; don't edit them in the
 project. Make generic changes here, and project-specific ones in `AGENTS.md`.
@@ -72,17 +72,17 @@ them can still update.
 
 ## Questions
 
-| Question | Default | Effect |
-|---|---|---|
-| `project_name` | folder name | Used in document headings. |
-| `adoption_date` | (required) | Date in ADR 0001 and the first history entry. |
-| `agents` | `claude`, `codex` | Which of `CLAUDE.md`, `.claude/skills/`, `.agents/skills/` are created. |
-| `language` | `python` | Adds `docs/ai/standards/python.md`; `none` for language-neutral. |
-| `python_line_length` | `88` | *(Python only)* Line length the Python guide tells the agent to use; set it to your linter's limit. |
-| `test_cmd`, `lint_cmd`, `typecheck_cmd` | blank | Listed under Validation in the workflow. |
-| `use_ponytail` | `false` | *(Claude Code only)* Recommends the [ponytail](https://github.com/DietrichGebert/ponytail) plugin via `.claude/settings.json`, and adds two rules to the workflow. See below. |
-| `workflow_mode` | `supervised` | `supervised`: one approved step at a time. `autonomous`: whole approved plan, then report. |
-| `changelog_rule` | `false` | Requires the agent to log every change (`changelog_path`, `changelog_heading`). |
+| Question                                | Default           | Effect                                                                                                                                                                        |
+| --------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `project_name`                          | folder name       | Used in document headings.                                                                                                                                                    |
+| `adoption_date`                         | (required)        | Date in ADR 0001 and the first history entry.                                                                                                                                 |
+| `agents`                                | `claude`, `codex` | Which of `CLAUDE.md`, `.claude/skills/`, `.agents/skills/` are created.                                                                                                       |
+| `language`                              | `python`          | Adds `docs/ai/standards/python.md`; `none` for language-neutral.                                                                                                              |
+| `python_line_length`                    | `88`              | _(Python only)_ Line length the Python guide tells the agent to use; set it to your linter's limit.                                                                           |
+| `test_cmd`, `lint_cmd`, `typecheck_cmd` | blank             | Listed under Validation in the workflow.                                                                                                                                      |
+| `use_ponytail`                          | `false`           | _(Claude Code only)_ Recommends the [ponytail](https://github.com/DietrichGebert/ponytail) plugin via `.claude/settings.json`, and adds two rules to the workflow. See below. |
+| `workflow_mode`                         | `supervised`      | `supervised`: one approved step at a time. `autonomous`: whole approved plan, then report.                                                                                    |
+| `changelog_rule`                        | `false`           | Requires the agent to log every change (`changelog_path`, `changelog_heading`).                                                                                               |
 
 ## Optional: ponytail plugin
 
@@ -111,12 +111,12 @@ untouched. Merge these settings into it by hand:
 
 ```json
 {
-    "extraKnownMarketplaces": {
-        "ponytail": {
-            "source": {"source": "github", "repo": "DietrichGebert/ponytail"}
-        }
-    },
-    "enabledPlugins": {"ponytail@ponytail": true}
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": { "source": "github", "repo": "DietrichGebert/ponytail" }
+    }
+  },
+  "enabledPlugins": { "ponytail@ponytail": true }
 }
 ```
 
@@ -147,3 +147,7 @@ overwriting template-owned files such as `features/_template/`. The existing
 
 The skill folders are symlinks. Enable Developer Mode and set
 `git config core.symlinks true` before cloning.
+
+## Attribution
+
+This repository is based on ideas developed by my co-worker, Cole Kainz, of RSG, Inc.
