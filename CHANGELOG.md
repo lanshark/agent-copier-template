@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## Next Release
 
+## 2026-12-10: 2026.12.10.01
+
+- Update `astral-sh/setup-uv` to v10.4.2 in the CI workflows and the ruff
+  pre-commit hook to v0.17.7.
+- Add an Attribution section to `README.md`, and reformat its tables, JSON
+  example, and emphasis markers.
+
 ## 2026-11-30: 2026.11.30.01
 
 - Switch release tags to date style (`YYYY.MM.DD.NN`); add `2026.11.28.01`-`.05`
